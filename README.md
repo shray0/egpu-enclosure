@@ -23,7 +23,7 @@ flowchart LR
 
 - **Data.** The slot accepts a physical x16 card and is wired for x4. Each lane has a transmit and a receive differential pair, so traffic can travel in both directions at once. Gen4 is a design target.
 - **Control.** The board carries the differential reference clock (`REFCLK`) and clock request (`CLKREQ#`). The reset circuit combines the bridge's `PERST#` with the PSU's `PWR_OK` so the GPU is held in reset until both signals allow release.
-- **PCB.** I built a 67-contact M.2 M-key footprint with pads on both faces and a reference for the keyed notch. Next I’ll verify pin mapping and fit, then lay out the controlled-impedance PCIe pairs. Power sequencing still needs checking before hardware bring-up.
+- **PCB.** Built a 67-contact M.2 M-key footprint with pads on both faces and a reference for the keyed notch. Next I’ll verify pin mapping and fit, then lay out the controlled-impedance PCIe pairs. Power sequencing still needs checking before hardware bring-up.
 
 [Altium project](altium/eGPU_Enclosure.PrjPcb) · [Schematic preview](docs/schematic.png) · [M.2 footprint library](altium/eGPU_Footprints.PcbLib)
 

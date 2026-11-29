@@ -6,7 +6,7 @@ Most of our laptops are GPU bottlenecked by integrated graphics that pair with a
 
 I'm designing a PCB that lets a USB4 laptop connect to a desktop GPU. The MAIWO K1717 bridge tunnels PCIe over USB-C. My Altium board takes the bridge's M.2 PCIe link, routes it to a full-size GPU slot, and supplies slot power from an ATX power supply.
 
-**Status:** Schematic complete. Began PCB layout design. Fabrication, and hardware testing are pending.
+**Status:** Schematic complete. The custom M.2 edge footprint is drafted. Board placement, routing, fabrication, and hardware testing are pending.
 
 ```mermaid
 flowchart LR
@@ -23,8 +23,8 @@ flowchart LR
 
 - **Data.** The slot accepts a physical x16 card and is wired for x4. Each lane has a transmit and a receive differential pair, so traffic can travel in both directions at once. Gen4 is a design target.
 - **Control.** The board carries the differential reference clock (`REFCLK`) and clock request (`CLKREQ#`). The reset circuit combines the bridge's `PERST#` with the PSU's `PWR_OK` so the GPU is held in reset until both signals allow release.
-- **Next.** Finish the M.2 edge footprint and check power sequencing before routing the controlled-impedance pairs. Hardware bring-up starts with power and PCIe link enumeration.
+- **PCB.** I built a 67-contact M.2 M-key footprint with pads on both faces and a reference for the keyed notch. Next I’ll verify pin mapping and fit, then lay out the controlled-impedance PCIe pairs. Power sequencing still needs checking before hardware bring-up.
 
-[Open the Altium project](altium/eGPU_Enclosure.PrjPcb) · [View the schematic preview](docs/schematic.png)
+[Altium project](altium/eGPU_Enclosure.PrjPcb) · [Schematic preview](docs/schematic.png) · [M.2 footprint library](altium/eGPU_Footprints.PcbLib)
 
-*The schematic and its symbol library are included. The referenced vendor footprints are external dependencies.*
+*Vendor footprints for the PCIe slot and ATX connector are external dependencies.*

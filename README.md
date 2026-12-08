@@ -23,7 +23,7 @@ flowchart LR
 
 - **Data.** The slot accepts a physical x16 card and is wired for x4. Each lane has a transmit and a receive differential pair, so traffic can travel in both directions at once. Gen4 is a design target.
 - **Control.** The board carries the differential reference clock (`REFCLK`) and clock request (`CLKREQ#`). The reset circuit combines the bridge's `PERST#` with the PSU's `PWR_OK` so the GPU is held in reset until both signals allow release.
-- **PCB.** Routed the first bridge-to-GPU pair from J1 pads 49 and 47 to J2 pins B14 and B15. A bottom-layer GND pour provides a reference under the main run and stops short of the exposed M.2 contacts. The other PCIe pairs still need routing.
+- **PCB.** Extended the bottom-layer GND pour under the PCIe slot and added ground vias at the slot, M.2 edge, and control circuit. PCIe signal and slot power routing are in progress.
 
 [Altium project](altium/eGPU_Enclosure.PrjPcb) · [PCB layout](altium/eGPU_Riser.PcbDoc) · [Schematic preview](docs/schematic.png) · [M.2 footprint library](altium/eGPU_Footprints.PcbLib)
 

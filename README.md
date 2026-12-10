@@ -6,7 +6,7 @@ Most of our laptops are GPU bottlenecked by integrated graphics that pair with a
 
 I'm designing a PCB that lets a USB4 laptop connect to a desktop GPU. The MAIWO K1717 bridge tunnels PCIe over USB-C. My Altium board takes the bridge's M.2 PCIe link, routes it to a full-size GPU slot, and supplies slot power from an ATX power supply.
 
-**Status:** Power and remaining control routing are in progress. Solder-mask cleanup, fabrication, and testing are pending.
+**Status.** Routing is complete and the latest Altium DRC reported zero violations. Fabrication, reset measurements, and hardware validation are pending.
 
 ```mermaid
 flowchart LR
@@ -22,8 +22,9 @@ flowchart LR
 ```
 
 - **Data.** The slot accepts a physical x16 card and is wired for x4. Each lane has a transmit and a receive differential pair, so traffic can travel in both directions at once. Gen4 is a design target.
-- **Control.** The board carries the differential reference clock (`REFCLK`) and clock request (`CLKREQ#`). The reset circuit combines the bridge's `PERST#` with the PSU's `PWR_OK` so the GPU is held in reset until both signals allow release.
-- **PCB.** I routed all eight PCIe data pairs and REFCLK on a four-layer board with two inner ground references. On bridge-to-GPU lane 0, I matched the two traces to within 0.001 mm and verified 0.158 mm trace width and a 0.127 mm gap on the main run for a modeled 85 Ω differential impedance.
+- **Control.** The board carries the differential reference clock (`REFCLK`), clock request (`CLKREQ#`), and wake signal (`WAKE#`). The reset circuit combines the bridge's `PERST#` with the PSU's `PWR_OK` so the GPU is held in reset until both signals allow release.
+- **PCB.** I routed all eight PCIe data pairs and REFCLK on a four-layer board with two inner ground references. The main data runs use 0.158 mm traces and a 0.127 mm gap for a modeled 85 Ω differential impedance. I pulled the ground pours back from the M.2 notch and cleaned up the slot's solder mask.
+- **Power.** I rebalanced the 12 V feed between the slot's two rows. At 5.5 A with equal contact resistances, the modeled peak dropped from 1.22 A to 1.12 A. The contact rating is 1.10 A, so full slot load remains unverified.
 
 [Altium project](altium/eGPU_Enclosure.PrjPcb) · [PCB layout](altium/eGPU_Riser.PcbDoc) · [Schematic preview](docs/schematic.png) · [M.2 footprint library](altium/eGPU_Footprints.PcbLib)
 

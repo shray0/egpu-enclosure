@@ -26,6 +26,12 @@ flowchart LR
 - **PCB.** I routed all eight PCIe data pairs and REFCLK on a four-layer board with two inner ground references. The main data runs use 0.158 mm traces and a 0.127 mm gap for a modeled 85 Ω differential impedance. I pulled the ground pours back from the M.2 notch and cleaned up the slot's solder mask.
 - **Power.** I rebalanced the 12 V feed between the slot's two rows. At 5.5 A with equal contact resistances, the modeled peak dropped from 1.22 A to 1.12 A. The contact rating is 1.10 A, so full slot load remains unverified.
 
+## PCB layout
+
+![3D Altium render showing the PCIe x16 slot, M.2 edge fingers, and 24-pin ATX footprint](docs/pcb-layout-3d.png)
+
+![2D PCB routing with top and bottom copper color-coded and the three connectors labeled](docs/pcb-layout-2d.png)
+
 [Altium project](altium/eGPU_Enclosure.PrjPcb) · [PCB layout](altium/eGPU_Riser.PcbDoc) · [Schematic preview](docs/schematic.png) · [M.2 footprint library](altium/eGPU_Footprints.PcbLib)
 
 *The PCB includes the placed footprints. The vendor source libraries for the PCIe slot and ATX connector are separate.*
